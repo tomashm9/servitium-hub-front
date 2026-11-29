@@ -1,7 +1,10 @@
 export interface Reservation {
   id: number;
+  name: string;
+  description: string | null;
+  date: string;
+  createdAt: string;
+  status: 'PENDING' | 'CANCELLED' | 'CONFIRMED';
+  clientId: number;
   serviceId: number;
-  description: string;
-  date: Date;
-  status: number; // 0 = Confirmed, 1 = Pending, 2 = Cancelled
 }

@@ -1,8 +1,11 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { COMPANY_IMAGES } from '../../../core/constants/company-images';
-import { Company } from './models/company.model';
-import { CompanyService } from './services/company.service';
+import {Component, inject, OnInit} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {COMPANY_IMAGES} from '../../../core/constants/company-images';
+import {Company} from './models/company.model';
+import {CompanyService} from './services/company.service';
+import {AuthService} from '../../../core/services/auth.service';
+import {ReservationService} from './services/reservation.service';
+import {catchError, map, of} from 'rxjs';
 
 @Component({
   selector: 'app-client-dashboard',
@@ -12,6 +15,12 @@ import { CompanyService } from './services/company.service';
 export class ClientDashboardComponent implements OnInit {
   companies: Company[] = [];
   searchQuery: string = '';
+  readonly isClient$ = inject(AuthService).isClient$;
+
+  readonly reservations$ = inject(ReservationService).getMyReservations().pipe(
+    map((reservations) => ({ reservations, error: false })),
+    catchError(() => of({ reservations: [], error: true })),
+  );
 
   constructor(
     private activatedRoute: ActivatedRoute,
