@@ -221,9 +221,7 @@ export class BookingComponent implements OnInit {
       const reservation = {
         serviceId: this.selectedService.id,
         description: this.selectedDescription,
-        date: new Date(
-          `${this.selectedDate.toISOString().split('T')[0]}T${this.selectedTime}:00`,
-        ),
+        date: `${formatDate(this.selectedDate, 'yyyy-MM-dd', 'en-US')}T${this.selectedTime}:00`,
         status: 0,
       };
 
