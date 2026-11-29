@@ -1,10 +1,14 @@
 <form (ngSubmit)="onSearch()">
-  <input
-    type="text"
-    [(ngModel)]="searchQuery"
-    placeholder="Enter Country, City, or Postal Code"
-    name="searchQuery"
-  />
-  <button mat-button type="submit">Search</button>
+  <label for="location-search">Location</label>
+  <div class="search-controls">
+    <input
+      id="location-search"
+      type="text"
+      [(ngModel)]="searchQuery"
+      placeholder="Enter country, city, or postal code"
+      name="searchQuery"
+    />
+    <button mat-button type="submit">Search services</button>
+  </div>
   <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
 </form>
