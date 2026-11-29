@@ -1,5 +1,30 @@
 <div class="dashboard">
   <div class="main-content">
+    @if (isClient$ | async) {
+      <section>
+        <h2>My reservations</h2>
+
+        @if (reservations$ | async; as result) {
+          @if (result.error) {
+            <p>Could not load your reservations.</p>
+          } @else if (result.reservations.length === 0) {
+            <p>You have no reservations yet.</p>
+          } @else {
+            <ul>
+              @for (reservation of result.reservations; track reservation.id) {
+                <li>
+                  <strong>{{ reservation.name }}</strong>
+                  · {{ reservation.date | date: 'dd/MM/yyyy HH:mm' }}
+                  · {{ reservation.status }}
+                </li>
+              }
+            </ul>
+          }
+        } @else {
+          <p>Loading reservations…</p>
+        }
+      </section>
+    }
     <div class="companies" *ngIf="companies.length > 0; else noResults">
       <mat-grid-list cols="4" rowHeight="190px">
         <mat-grid-tile *ngFor="let company of companies" (click)="navigateToDetails(company.id)">
