@@ -58,16 +58,23 @@
         </div>
 
         <div class="calendar-time-wrapper">
-          <mat-calendar (selectedChange)="onDateChange($event)"></mat-calendar>
+          <mat-calendar
+            [selected]="selectedDate"
+            (selectedChange)="onDateChange($event)"
+          ></mat-calendar>
           <div class="time-selection" *ngIf="availableTimes.length > 0">
             <h4>Select Time</h4>
-            <mat-list>
-              <mat-list-item *ngFor="let time of availableTimes">
-                <mat-radio-button [value]="time" (change)="onTimeChange(time)">
-                  {{ time }}
-                </mat-radio-button>
-              </mat-list-item>
-            </mat-list>
+            <mat-radio-group
+              aria-label="Available times"
+              [value]="selectedTime"
+              (change)="onTimeChange($event.value)"
+            >
+              <mat-list>
+                <mat-list-item *ngFor="let time of availableTimes">
+                  <mat-radio-button [value]="time">{{ time }}</mat-radio-button>
+                </mat-list-item>
+              </mat-list>
+            </mat-radio-group>
           </div>
           <div *ngIf="availableTimes.length === 0">
             <p>No available times for the selected date.</p>
