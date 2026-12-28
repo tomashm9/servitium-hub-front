@@ -1,143 +1,73 @@
 # Servitium Hub | Frontend
 
-Web application for discovering local businesses, booking services and managing personal reservations.
+Servitium Hub is an Angular application for browsing local businesses, booking appointments and checking reservation status. I built the frontend and the [Spring Boot API](https://github.com/tomashm9/servitium-hub-back) as an individual project during my full-stack Java training at Technofutur TIC.
 
-Servitium Hub is an individual full-stack project developed during my Java Full-Stack training at Technofutur TIC, combining an Angular frontend with a Spring Boot REST API.
+## Application Preview
 
-[Backend Repository](https://github.com/tomashm9/servitium-hub-back) · [LinkedIn](https://www.linkedin.com/in/tomashm9/)
+These screenshots show the Angular interface running locally with simulated API responses and a demo customer account.
 
----
+| Home | Business details |
+| --- | --- |
+| [![Home page with location search](docs/screenshots/home.png)](docs/screenshots/home.png) | [![Barber shop photos, address and opening hours](docs/screenshots/company.png)](docs/screenshots/company.png) |
+| **Booking** | **Customer dashboard** |
+| [![Selecting an appointment date and time](docs/screenshots/booking.png)](docs/screenshots/booking.png) | [![Confirmed and pending reservations](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png) |
 
-## Features
+## Booking workflow
 
-- User registration and authentication
-- JWT-based authentication and HTTP interception
-- Location-based business discovery
-- Company details and service information
-- Appointment date and time selection
-- Personal reservation dashboard
-- Reservation status tracking
-- Role-based navigation and route guards
+1. Browse businesses and open a company profile to view its gallery, address and opening hours.
+2. Select **Book Now**, choose a service and pick a date and time.
+3. Review the appointment and submit the reservation.
+4. Sign in as a customer to review reservations and their status.
 
-## Technology Stack
+The search form passes the location to the dashboard. The dashboard currently displays the full company list. Time slots are calculated from opening hours in 30-minute intervals.
 
-| Technology | Purpose |
-|---|---|
-| Angular 18 | Frontend framework |
-| TypeScript | Application logic |
-| Angular Material | UI components |
-| RxJS | Reactive programming |
-| Angular Router | Navigation and lazy loading |
-| Angular HttpClient | REST API communication |
-| HTML5 | Page structure |
-| SCSS | Styling |
-| JWT | Authentication |
+## Implementation
 
-## Architecture
-
-The application follows a modular, feature-based architecture.
+- **Angular 18 and TypeScript** with lazy-loaded feature modules.
+- **Angular Material and SCSS** for the booking stepper, calendar and layout.
+- **RxJS and HttpClient** for API requests and loading, empty and error states.
+- **HTTP interceptors** for the API base URL and JWT bearer token.
+- **Route guards** for the owner and manager dashboards.
 
 | Directory | Responsibility |
-|---|---|
-| `core` | Authentication, interceptors, guards and core services |
-| `features` | Application features and business functionality |
-| `shared` | Reusable components and shared resources |
-| `environments` | API configuration |
+| --- | --- |
+| `src/app/core` | Authentication, guards, interceptors and routing |
+| `src/app/features` | Home, company details, booking and dashboards |
+| `src/app/shared` | Reusable UI components |
+| `src/environments` | API configuration |
 | `public/assets` | Images and static resources |
 
-Feature modules are loaded through Angular Router using lazy loading.
+## Running locally
 
-## Booking Workflow
-
-1. Search for businesses by location.
-2. Select a company and explore its services.
-3. Choose a service and an appointment date.
-4. Select an available time slot.
-5. Submit the reservation.
-6. Review reservations and their status in the customer dashboard.
-
-## Backend Integration
-
-The frontend communicates with a Spring Boot REST API through Angular HttpClient.
-
-HTTP interceptors manage the API base URL and attach JWT authentication tokens to outgoing requests.
-
-[View backend documentation](https://github.com/tomashm9/servitium-hub-back)
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 22.x
-- npm
-- Git
-- Servitium Hub backend running locally for full functionality
-
-### 1. Clone the repository
+Install Node.js 22.x, npm and Git. Follow the [backend setup guide](https://github.com/tomashm9/servitium-hub-back) to run the API with PostgreSQL. The screenshots use demo responses. The application connects to the API by default.
 
 ```bash
 git clone https://github.com/tomashm9/servitium-hub-front.git
 cd servitium-hub-front
-```
-
-### 2. Install dependencies
-
-```bash
 npm ci
-```
-
-### 3. Configure the API
-
-The API base URL is defined in the environment files located in `src/environments/`.
-
-The default local configuration is:
-
-```typescript
-export const environment = {
-  baseUrl: 'http://localhost:8090/v1',
-};
-```
-
-Make sure the backend is running on the corresponding port.
-
-### 4. Start the development server
-
-```bash
 npm start
 ```
 
-Open [http://localhost:4200](http://localhost:4200) in your browser.
+Open [localhost:4200](http://localhost:4200). The default API base URL is `http://localhost:8090/v1`. If your backend uses another port, update `baseUrl` in the relevant files under `src/environments/`.
 
-### 5. Build the application
+To compile a development build, run `npm run build -- --configuration development`.
 
-```bash
-npm run build
-```
+## Recent improvements
 
-## Recent Improvements
+### Customer reservations
 
-### Customer reservation dashboard
+I connected the dashboard to `GET /v1/reservations` so signed-in customers can see their reservations, including the date, time and status. The dashboard distinguishes between an empty list and a failed request.
 
-Implemented a personal reservation section that retrieves bookings associated with the authenticated customer.
+### Appointment time
 
-The dashboard displays service names, appointment dates, times and reservation statuses, with dedicated loading, empty and error states.
+I fixed a bug that saved the form submission time as the appointment time. The Angular form now combines the selected date and time before sending the reservation to the Spring Boot API.
 
-### Appointment scheduling
+## Next steps
 
-Corrected the reservation submission process to preserve the date and time selected by the customer.
-
-This required coordinated changes across the Angular frontend and Spring Boot backend.
-
-## Future Improvements
-
-- Complete the business owner dashboard
-- Improve mobile responsiveness
-- Expand automated testing
-- Improve accessibility and form validation
-- Enhance the user experience throughout the booking process
+- Filter businesses by the location entered on the home page.
+- Complete the business owner dashboard.
+- Add automated tests for booking and reservation history.
 
 ## Author
 
-**Tomás Mendes**
-
-[GitHub](https://github.com/tomashm9) · [LinkedIn](https://www.linkedin.com/in/tomashm9/)
+[Tomás Mendes](https://github.com/tomashm9) · [LinkedIn](https://www.linkedin.com/in/tomashm9/)
