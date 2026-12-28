@@ -94,11 +94,10 @@ export class BookingComponent implements OnInit {
       });
   }
 
-  onServiceChange(service: any) {
+  onServiceChange(service: any): void {
     this.selectedService = service;
     this.selectedDescription = null;
-    this.selectedDate = null;
-    this.selectedTime = null;
+    this.onDateChange(null);
   }
 
   onDescriptionChange(description: string) {
@@ -120,20 +119,8 @@ export class BookingComponent implements OnInit {
     this.stepper.next();
   }
 
-  loadAvailableTimes(): void {
-    if (this.selectedDate) {
-      this.availableTimes = this.getAvailableTimesForDate(this.selectedDate);
-      console.log('Loaded available times:', this.availableTimes);
-    }
-  }
-
-  getAvailableTimesForDate(date: Date | null): string[] {
-    if (
-      !date ||
-      !this.company.openingHours ||
-      this.company.openingHours.length === 0
-    ) {
-      console.warn('No opening hours available or date is invalid.');
+  private getAvailableTimesForDate(date: Date | null): string[] {
+    if (!date || !this.company.openingHours?.length) {
       return [];
     }
 
@@ -196,13 +183,13 @@ export class BookingComponent implements OnInit {
     return result;
   }
 
-  onDateChange(date: Date) {
+  onDateChange(date: Date | null): void {
     this.selectedDate = date;
-    console.log('Selected date:', this.selectedDate);
-    this.loadAvailableTimes();
+    this.selectedTime = null;
+    this.availableTimes = this.getAvailableTimesForDate(date);
   }
 
-  onTimeChange(time: string) {
+  onTimeChange(time: string): void {
     this.selectedTime = time;
   }
 
